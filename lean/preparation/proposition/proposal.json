@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "be the Cartesian product of the path on $m$ vertices and the cycle on $n$ vertices, with $P_0$ empty and $C_2=P_2$.",
+      "id": "cylindrical-adjacency",
+      "lean_fragment": "def hardSquaresCylinderAdj {m n : ℕ} (u v : Fin m × Fin n) : Prop :=\n  (u.2 = v.2 ∧ (u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val)) ∨\n  (u.1 = v.1 ∧ ((u.2.val + 1) % n = v.2.val ∨\n    (v.2.val + 1) % n = u.2.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be the family of subsets of its vertices containing no adjacent pair, including the empty subset.",
+      "id": "signed-independent-set-sum",
+      "lean_fragment": "noncomputable def hardSquaresCylinderZ (m n : ℕ) : ℤ := by\n  classical\n  exact ∑ S ∈ (Finset.univ : Finset (Fin m × Fin n)).powerset.filter\n    (fun S => ∀ u ∈ S, ∀ v ∈ S, ¬ hardSquaresCylinderAdj u v),\n    (-1 : ℤ) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every row of the table of values $Z(P_m\\times C_n)$ is periodic?",
+      "id": "periodicity-in-circumference",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ p : ℕ, 0 < p ∧\n    ∀ n : ℕ, 2 ≤ n → hardSquaresCylinderZ m (n + p) = hardSquaresCylinderZ m n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02cc001a07de445db6c1fd31a20da46a56f17796",
+  "reading": {
+    "en": {
+      "contribution": "The target describes the cylinder as a finite Cartesian grid and expresses the signed count and the full row periodicity property.",
+      "credit": "Jakob Jonsson explicitly asks about periodicity for each fixed m in 2009, §1 p. 3 (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i2r5/pdf#page=3). His 2006 paper §6 p. 39 conjectures the equivalent transfer-matrix statement (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v13i1r67/pdf#page=39). Fendley, Schoutens and van Eerten report evidence for open-boundary widths up to nine in their 2004 preprint, p. 5 (https://arxiv.org/pdf/cond-mat/0408497v1#page=5), published in 2005. Adamaszek restates the row question in 2012. Assis et al. include it in their broader Conjecture 1 (https://arxiv.org/pdf/1406.5566v1#page=37).",
+      "motivation": "The question asks whether signed independent-set counts of square cylinders recur with a single period in the circumference at each fixed path size.",
+      "statement": "For each nonnegative integer $m$ and integer $n\\ge 2$, let $G_{m,n}=P_m\\times C_n$ be the Cartesian product of the path on $m$ vertices and the cycle on $n$ vertices, with $P_0$ empty and $C_2=P_2$. Let $\\operatorname{Ind}(G)$ be the family of subsets of its vertices containing no adjacent pair, including the empty subset. At activity $-1$, define the Witten index\n$$Z(G)=\\sum_{S\\in\\operatorname{Ind}(G)}(-1)^{|S|}=1-\\chi(\\operatorname{Ind}(G)).$$\n\nIs it true that every row of the table of values $Z(P_m\\times C_n)$ is periodic? Precisely, does\n$$\\forall m\\ge 0\\;\\exists p\\ge 1\\;\\forall n\\ge 2,\\quad Z(P_m\\times C_{n+p})=Z(P_m\\times C_n)$$\nhold? All quantified indices are integers.",
+      "title": "Jonsson's question on row periodicity of the hard-square Witten index"
+    },
+    "zh": {
+      "contribution": "Lean 用有限笛卡尔网格定义圆柱邻接关系和带符号计数，并对每行量化一个适用于所有圆周长度 n ≥ 2 的正周期。",
+      "credit": "Jakob Jonsson 在 2009 年论文第 1 节第 3 页明确询问每个固定高度的圆周周期性，并在 2006 年论文第 6 节第 39 页提出等价的转移矩阵谱猜想。Fendley、Schoutens 与 van Eerten 的 2004 年预印本第 5 页已给出开放边界下宽度至多为 9 的计算证据，该文于 2005 年发表。Adamaszek 于 2012 年重述此问。Assis 等于 2014 年将其纳入更广的猜想 1。https://doi.org/10.37236/71 https://doi.org/10.37236/1093 https://arxiv.org/pdf/1406.5566v1#page=37",
+      "motivation": "对每个固定路径长度，问题询问硬方格圆柱的独立集带符号计数是否随圆周长度周期重复。",
+      "statement": "对每个非负整数 $m$ 和整数 $n\\ge 2$，设 $G_{m,n}=P_m\\times C_n$ 为含 $m$ 个顶点的路径与含 $n$ 个顶点的圈的笛卡尔积，约定 $P_0$ 是空图且 $C_2=P_2$。设 $\\operatorname{Ind}(G)$ 是图 $G$ 的全部独立顶点集组成的集合族，其中包括空集。定义活度为 $-1$ 时的 Witten 指数\n$$Z(G)=\\sum_{S\\in\\operatorname{Ind}(G)}(-1)^{|S|}=1-\\chi(\\operatorname{Ind}(G)).$$\n\n数值表 $Z(P_m\\times C_n)$ 的每一行是否都是周期序列？具体而言，下式是否成立？\n$$\\forall m\\ge 0\\;\\exists p\\ge 1\\;\\forall n\\ge 2,\\quad Z(P_m\\times C_{n+p})=Z(P_m\\times C_n).$$\n所有量化的指标均为整数。",
+      "title": "Jonsson 关于硬方格模型 Witten 指数的逐行周期性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-005159-BA33-JonssonHardSquaresRowPeriodicity",
+  "review_scope": {
+    "boundary_cases": "The empty height m = 0 and the degenerate cycle n = 2 are included. The trace identity recovers the n = 1 boundary from the row periodicity assertion.",
+    "correspondence": {
+      "conclusion": "The value Z(P_m × C_n) is invariant under n ↦ n + p everywhere in the row.",
+      "correspondence": "For a fixed m, index T by independent sets A, B of P_m and set T[A,B] to (-1)^|B| for disjoint A and B and zero otherwise. Expanding tr(T^n) gives the signed sum over cyclic tuples of mutually compatible consecutive columns, and hence Z(P_m × C_n) for n ≥ 2. At n = 1, the trace is 1 because only the empty column is disjoint from itself, agreeing with the looped cylinder convention. If p is a period for n ≥ 2, then sum_i d_i(λ_i^p − 1)λ_i^n = 0 for those n, where λ_i run over distinct nonzero complex eigenvalues and d_i are their positive multiplicities. Using as many consecutive n starting at 2 as there are λ_i gives an invertible Vandermonde matrix scaled by nonzero λ_i^2. Thus λ_i^p = 1 for every i, and the same period works at n = 1. A period from n = 1 restricts to n ≥ 2, and m = 0 is constant 1.",
+      "definitions": "P_m has m vertices. For n ≥ 2 the second factor is the cyclic graph with C₂ = P₂. Its product with P_m has the two independent coordinate adjacency rules. The Witten index is the independence polynomial evaluated at −1.",
+      "hypotheses": "Every m ≥ 0 is allowed. For each m a positive integer p is chosen, and n ranges over all integers ≥ 2.",
+      "reviewer": "site-review-MJBO0ybVmj_S7hjUEd6SMNTb22pjrAwpzp82Adz_UJg",
+      "scope": "Jonsson 2009 proves the odd-circumference formula. It gives a period of six on the odd subsequence for every fixed height and leaves the even circumferences in the row question unresolved. Adamaszek’s Theorem 1.3 and Conjectures 1.4–1.5 fix the circumference and vary the height. Conjecture 7.4 concerns necklace orbits and feeds Conjecture 1.4 by Theorem 7.6. Assis et al., arXiv:1406.5566v1, Appendix A.1 and Conjecture 1 in Appendix B give finite-width evidence and state a broader conjecture that includes the periodic direction of these cylinders.",
+      "source_statement": "Adamaszek, arXiv:1202.1655v2, §1 pp. 2–3, §3 p. 4 and §8 Table 1 p. 17 (https://arxiv.org/html/1202.1655v2#S1.p17.1). Jakob Jonsson explicitly asks about periodicity for each fixed m in 2009, §1 p. 3 (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i2r5/pdf#page=3). His 2006 paper §6 p. 39 conjectures the equivalent transfer-matrix statement (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v13i1r67/pdf#page=39). Fendley, Schoutens and van Eerten report evidence for open-boundary widths up to nine in their 2004 preprint, p. 5 (https://arxiv.org/pdf/cond-mat/0408497v1#page=5), published in 2005."
+    },
+    "dependencies": "The target uses Mathlib finite sets and integer sums. Thapper arXiv:0812.1165v1, §5 equation (12) and its following explanation give the equivalent trace representation.",
+    "domains": "The constraints m ≥ 0, p ≥ 1 and n ≥ 2 on the published integer indices give the same domain as the natural numbers and bounds in Lean.",
+    "nonvacuity": "Each finite cylinder has an empty independent set, and the statement separates all rows by allowing a period to depend on height.",
+    "preparer": "site-publication-02cc001a07de445db6c1fd31a20da46a56f17796",
+    "reviewer": "site-review-MJBO0ybVmj_S7hjUEd6SMNTb22pjrAwpzp82Adz_UJg",
+    "source_sha256": "f1e86814e6ba3ed622e1f56bfb6d7f985c5165bdbcf8ae5286389afc4e5dae3c",
+    "target_digest": "786fdc49c29c859ad0767804f89e985328120371af562be4160d50d562c6bba7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. Jonsson"
+    ],
+    "locator": "§1, printed p. 3, last paragraph before §2; p. 2 defines the row and column indexing and Witten index; §3, p. 4, defines the degenerate cycle C₂; Appendix §8, Table 1, p. 17.",
+    "path": "README.md",
+    "prior_credit": "Adamaszek explicitly attributes the row periodicity question to Jonsson. Reference [17] is Jonsson's 2009 article on odd circumferences. Adamaszek §1 separately records Jonsson's odd-circumference column formula and Theorem 1.3 gives a rational generating function with roots of unity in the denominator for each fixed even circumference. The final paragraph on p. 3 explicitly distinguishes the row question. The original Jonsson paper and subsequent literature remain to be checked against the exact proposition.",
+    "revision": "02cc001a07de445db6c1fd31a20da46a56f17796",
+    "sha256": "f1e86814e6ba3ed622e1f56bfb6d7f985c5165bdbcf8ae5286389afc4e5dae3c"
+  },
+  "source_digest": "f1e86814e6ba3ed622e1f56bfb6d7f985c5165bdbcf8ae5286389afc4e5dae3c",
+  "sources": {
+    "README.md": {
+      "sha256": "f1e86814e6ba3ed622e1f56bfb6d7f985c5165bdbcf8ae5286389afc4e5dae3c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Adjacency in the cylindrical square grid with path length m and\ncircumference n. The domain used by the question has n ≥ 2. -/\ndef hardSquaresCylinderAdj {m n : ℕ} (u v : Fin m × Fin n) : Prop :=\n  (u.2 = v.2 ∧ (u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val)) ∨\n  (u.1 = v.1 ∧ ((u.2.val + 1) % n = v.2.val ∨\n    (v.2.val + 1) % n = u.2.val))\n\n/-- The independence polynomial of the cylindrical grid evaluated at -1. -/\nnoncomputable def hardSquaresCylinderZ (m n : ℕ) : ℤ := by\n  classical\n  exact ∑ S ∈ (Finset.univ : Finset (Fin m × Fin n)).powerset.filter\n    (fun S => ∀ u ∈ S, ∀ v ∈ S, ¬ hardSquaresCylinderAdj u v),\n    (-1 : ℤ) ^ S.card\n\n/-- Jonsson's row periodicity question as reported in Adamaszek, §1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ p : ℕ, 0 < p ∧\n    ∀ n : ℕ, 2 ≤ n → hardSquaresCylinderZ m (n + p) = hardSquaresCylinderZ m n\n",
+    "state": "preparing",
+    "target_digest": "786fdc49c29c859ad0767804f89e985328120371af562be4160d50d562c6bba7"
+  },
+  "target_id": "proposition"
+}

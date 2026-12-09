@@ -24,6 +24,30 @@
           "value": "肯定答案将给出每个固定路径长度下，方格柱面独立集多项式在 −1 处取值随圆周长度变化的精确周期性。Adamaszek 将该问题与转移矩阵的谱联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty height m = 0 and the degenerate cycle n = 2 are included. The trace identity recovers the n = 1 boundary from the row periodicity assertion.",
+        "correspondence": {
+          "conclusion": "The value Z(P_m × C_n) is invariant under n ↦ n + p everywhere in the row.",
+          "correspondence": "For a fixed m, index T by independent sets A, B of P_m and set T[A,B] to (-1)^|B| for disjoint A and B and zero otherwise. Expanding tr(T^n) gives the signed sum over cyclic tuples of mutually compatible consecutive columns, and hence Z(P_m × C_n) for n ≥ 2. At n = 1, the trace is 1 because only the empty column is disjoint from itself, agreeing with the looped cylinder convention. If p is a period for n ≥ 2, then sum_i d_i(λ_i^p − 1)λ_i^n = 0 for those n, where λ_i run over distinct nonzero complex eigenvalues and d_i are their positive multiplicities. Using as many consecutive n starting at 2 as there are λ_i gives an invertible Vandermonde matrix scaled by nonzero λ_i^2. Thus λ_i^p = 1 for every i, and the same period works at n = 1. A period from n = 1 restricts to n ≥ 2, and m = 0 is constant 1.",
+          "definitions": "P_m has m vertices. For n ≥ 2 the second factor is the cyclic graph with C₂ = P₂. Its product with P_m has the two independent coordinate adjacency rules. The Witten index is the independence polynomial evaluated at −1.",
+          "hypotheses": "Every m ≥ 0 is allowed. For each m a positive integer p is chosen, and n ranges over all integers ≥ 2.",
+          "reviewer": "site-review-MJBO0ybVmj_S7hjUEd6SMNTb22pjrAwpzp82Adz_UJg",
+          "scope": "Jonsson 2009 proves the odd-circumference formula. It gives a period of six on the odd subsequence for every fixed height and leaves the even circumferences in the row question unresolved. Adamaszek’s Theorem 1.3 and Conjectures 1.4–1.5 fix the circumference and vary the height. Conjecture 7.4 concerns necklace orbits and feeds Conjecture 1.4 by Theorem 7.6. Assis et al., arXiv:1406.5566v1, Appendix A.1 and Conjecture 1 in Appendix B give finite-width evidence and state a broader conjecture that includes the periodic direction of these cylinders.",
+          "source_statement": "Adamaszek, arXiv:1202.1655v2, §1 pp. 2–3, §3 p. 4 and §8 Table 1 p. 17 (https://arxiv.org/html/1202.1655v2#S1.p17.1). Jakob Jonsson explicitly asks about periodicity for each fixed m in 2009, §1 p. 3 (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i2r5/pdf#page=3). His 2006 paper §6 p. 39 conjectures the equivalent transfer-matrix statement (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v13i1r67/pdf#page=39). Fendley, Schoutens and van Eerten report evidence for open-boundary widths up to nine in their 2004 preprint, p. 5 (https://arxiv.org/pdf/cond-mat/0408497v1#page=5), published in 2005."
+        },
+        "dependencies": "The target uses Mathlib finite sets and integer sums. Thapper arXiv:0812.1165v1, §5 equation (12) and its following explanation give the equivalent trace representation.",
+        "domains": "The constraints m ≥ 0, p ≥ 1 and n ≥ 2 on the published integer indices give the same domain as the natural numbers and bounds in Lean.",
+        "evidence": {
+          "audit_sha256": "72f5b70780d4d9fa948147384c002b38119b0748871959c4f21582a41a883f4e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2036133ba7dd989d4ac3854d8c223c1a25a58e98b3e0fc0332c501fa04527d7"
+        },
+        "nonvacuity": "Each finite cylinder has an empty independent set, and the statement separates all rows by allowing a period to depend on height.",
+        "preparer": "site-publication-02cc001a07de445db6c1fd31a20da46a56f17796",
+        "reviewer": "site-review-MJBO0ybVmj_S7hjUEd6SMNTb22pjrAwpzp82Adz_UJg",
+        "source_sha256": "f1e86814e6ba3ed622e1f56bfb6d7f985c5165bdbcf8ae5286389afc4e5dae3c",
+        "target_digest": "786fdc49c29c859ad0767804f89e985328120371af562be4160d50d562c6bba7"
+      },
       "source": {
         "authors": [
           "J. Jonsson"
@@ -34,7 +58,7 @@
         "revision": "02cc001a07de445db6c1fd31a20da46a56f17796",
         "sha256": "f1e86814e6ba3ed622e1f56bfb6d7f985c5165bdbcf8ae5286389afc4e5dae3c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "786fdc49c29c859ad0767804f89e985328120371af562be4160d50d562c6bba7"
     }
   }
