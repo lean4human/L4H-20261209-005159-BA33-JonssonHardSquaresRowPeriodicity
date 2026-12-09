@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 the two possible residues are joined by one undirected edge. At m = 0 the vertex type is empty.",
+      "clause": "cylindrical-adjacency",
+      "conclusion": "Each disjunct implements adjacency in the Cartesian product. The modular successor alternatives make the cycle adjacency symmetric.",
+      "definitions": "Fin m is identified with {1, …, m} by adding one. Fin n is identified with the listed residues. The two disjuncts express adjacent path coordinates with the residue fixed or adjacent residues with the path coordinate fixed.",
+      "dependencies": "Adamaszek §3 p. 4 defines the path and cycle conventions. Jonsson 2009 §1 pp. 1–2 defines the same quotient cylinder for n ≥ 2.",
+      "hypotheses": "For every input used in the target, n ≥ 2 and m ≥ 0.",
+      "nonvacuity": "For m ≥ 1 and n = 2 a fixed path coordinate has a pair of adjacent vertices, and for n ≥ 3 the wraparound edge is present.",
+      "quantifiers": "m ranges over natural heights and n over circumferences starting at two.",
+      "scope_and_credit": "This is the standard square grid with one path direction and one cyclic direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 only the empty set contributes, so the value is one for every allowed n.",
+      "clause": "signed-independent-set-sum",
+      "conclusion": "The empty set contributes one. For each nonempty face S its contribution is minus its sign in the unreduced Euler characteristic, giving 1 − χ.",
+      "definitions": "The filtered powerset is the family of independent vertex sets. The integer summand (-1)^|S| is the contribution of S at activity −1.",
+      "dependencies": "Adamaszek §1 p. 2 defines Z(G) via the unreduced Euler characteristic. Jonsson 2009 §1 p. 2 defines the identical signed sum.",
+      "hypotheses": "The adjacency is loopless throughout n ≥ 2, so quantifying over u = v in the filter adds no restriction.",
+      "nonvacuity": "The finite sum exists for all dimensions in the target and has the empty set among its terms.",
+      "quantifiers": "For each allowed m, n, sum once over every independent subset of Fin m × Fin n.",
+      "scope_and_credit": "The evaluation uses activity −1 for the independence complex of the specified square cylinder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a fixed m, index T by independent sets A, B of P_m and set T[A,B] to (-1)^|B| for disjoint A and B and zero otherwise. Expanding tr(T^n) gives the signed sum over cyclic tuples of mutually compatible consecutive columns, and hence Z(P_m × C_n) for n ≥ 2. At n = 1, the trace is 1 because only the empty column is disjoint from itself, agreeing with the looped cylinder convention. If p is a period for n ≥ 2, then sum_i d_i(λ_i^p − 1)λ_i^n = 0 for those n, where λ_i run over distinct nonzero complex eigenvalues and d_i are their positive multiplicities. Using as many consecutive n starting at 2 as there are λ_i gives an invertible Vandermonde matrix scaled by nonzero λ_i^2. Thus λ_i^p = 1 for every i, and the same period works at n = 1. A period from n = 1 restricts to n ≥ 2, and m = 0 is constant 1.",
+      "clause": "periodicity-in-circumference",
+      "conclusion": "The signed count at n + p equals the count at n. This is the affirmative proposition of the question.",
+      "definitions": "The rows in Adamaszek’s table fix the path coordinate size m and vary the circumference n.",
+      "dependencies": "Adamaszek, arXiv:1202.1655v2, §1 pp. 2–3, §3 p. 4 and §8 Table 1 p. 17 (https://arxiv.org/html/1202.1655v2#S1.p17.1).",
+      "hypotheses": "The period may depend on m. The target includes every n ≥ 2.",
+      "nonvacuity": "m = 0 is a constant row with period one. The table gives initial data for positive heights.",
+      "quantifiers": "For each fixed m choose one positive natural period p. The equality then holds for every n ≥ 2 with that same p.",
+      "scope_and_credit": "Jakob Jonsson explicitly asks about periodicity for each fixed m in 2009, §1 p. 3 (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i2r5/pdf#page=3). His 2006 paper §6 p. 39 conjectures the equivalent transfer-matrix statement (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v13i1r67/pdf#page=39). Fendley, Schoutens and van Eerten report evidence for open-boundary widths up to nine in their 2004 preprint, p. 5 (https://arxiv.org/pdf/cond-mat/0408497v1#page=5), published in 2005. Jonsson 2009 proves the odd-circumference formula. It gives a period of six on the odd subsequence for every fixed height and leaves the even circumferences in the row question unresolved. Adamaszek’s Theorem 1.3 and Conjectures 1.4–1.5 fix the circumference and vary the height. Conjecture 7.4 concerns necklace orbits and feeds Conjecture 1.4 by Theorem 7.6. Assis et al., arXiv:1406.5566v1, Appendix A.1 and Conjecture 1 in Appendix B give finite-width evidence and state a broader conjecture that includes the periodic direction of these cylinders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2036133ba7dd989d4ac3854d8c223c1a25a58e98b3e0fc0332c501fa04527d7",
+  "repository": "lean4human/L4H-20261209-005159-BA33-JonssonHardSquaresRowPeriodicity",
+  "reviewer_operation": "site-review-MJBO0ybVmj_S7hjUEd6SMNTb22pjrAwpzp82Adz_UJg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual publication and frozen Lean target use the Table 1 convention in the fixed Adamaszek v2 text. The adjacency, alternating signs, order of quantifiers and n ≥ 2 range agree. For a fixed m, index T by independent sets A, B of P_m and set T[A,B] to (-1)^|B| for disjoint A and B and zero otherwise. Expanding tr(T^n) gives the signed sum over cyclic tuples of mutually compatible consecutive columns, and hence Z(P_m × C_n) for n ≥ 2. At n = 1, the trace is 1 because only the empty column is disjoint from itself, agreeing with the looped cylinder convention. If p is a period for n ≥ 2, then sum_i d_i(λ_i^p − 1)λ_i^n = 0 for those n, where λ_i run over distinct nonzero complex eigenvalues and d_i are their positive multiplicities. Using as many consecutive n starting at 2 as there are λ_i gives an invertible Vandermonde matrix scaled by nonzero λ_i^2. Thus λ_i^p = 1 for every i, and the same period works at n = 1. A period from n = 1 restricts to n ≥ 2, and m = 0 is constant 1. Jakob Jonsson explicitly asks about periodicity for each fixed m in 2009, §1 p. 3 (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i2r5/pdf#page=3). His 2006 paper §6 p. 39 conjectures the equivalent transfer-matrix statement (https://www.combinatorics.org/ojs/index.php/eljc/article/download/v13i1r67/pdf#page=39). Fendley, Schoutens and van Eerten report evidence for open-boundary widths up to nine in their 2004 preprint, p. 5 (https://arxiv.org/pdf/cond-mat/0408497v1#page=5), published in 2005.",
+  "source_digest": "f1e86814e6ba3ed622e1f56bfb6d7f985c5165bdbcf8ae5286389afc4e5dae3c",
+  "target_id": "proposition"
+}
