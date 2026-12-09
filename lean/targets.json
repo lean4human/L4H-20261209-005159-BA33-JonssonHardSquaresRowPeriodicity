@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-005159-BA33-JonssonHardSquaresRowPeriodicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $m$ and integer $n\\ge 2$, let $G_{m,n}=P_m\\times C_n$ be the Cartesian product of the path on $m$ vertices and the cycle on $n$ vertices, with $P_0$ empty and $C_2=P_2$. Let $\\operatorname{Ind}(G)$ be the family of subsets of its vertices containing no adjacent pair, including the empty subset. At activity $-1$, define the Witten index\n$$Z(G)=\\sum_{S\\in\\operatorname{Ind}(G)}(-1)^{|S|}=1-\\chi(\\operatorname{Ind}(G)).$$\n\nIs it true that every row of the table of values $Z(P_m\\times C_n)$ is periodic? Precisely, does\n$$\\forall m\\ge 0\\;\\exists p\\ge 1\\;\\forall n\\ge 2,\\quad Z(P_m\\times C_{n+p})=Z(P_m\\times C_n)$$\nhold? All quantified indices are integers.",
+          "title": "Jonsson's question on row periodicity of the hard-square Witten index",
+          "value": "A positive answer would establish exact periodicity in the circumference at each fixed path length for the independence polynomial of square cylinders evaluated at −1. Adamaszek connects this question with the spectra of transfer matrices."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$ 和整数 $n\\ge 2$，设 $G_{m,n}=P_m\\times C_n$ 为含 $m$ 个顶点的路径与含 $n$ 个顶点的圈的笛卡尔积，约定 $P_0$ 是空图且 $C_2=P_2$。设 $\\operatorname{Ind}(G)$ 是图 $G$ 的全部独立顶点集组成的集合族，其中包括空集。定义活度为 $-1$ 时的 Witten 指数\n$$Z(G)=\\sum_{S\\in\\operatorname{Ind}(G)}(-1)^{|S|}=1-\\chi(\\operatorname{Ind}(G)).$$\n\n数值表 $Z(P_m\\times C_n)$ 的每一行是否都是周期序列？具体而言，下式是否成立？\n$$\\forall m\\ge 0\\;\\exists p\\ge 1\\;\\forall n\\ge 2,\\quad Z(P_m\\times C_{n+p})=Z(P_m\\times C_n).$$\n所有量化的指标均为整数。",
+          "title": "Jonsson 关于硬方格模型 Witten 指数的逐行周期性问题",
+          "value": "肯定答案将给出每个固定路径长度下，方格柱面独立集多项式在 −1 处取值随圆周长度变化的精确周期性。Adamaszek 将该问题与转移矩阵的谱联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. Jonsson"
+        ],
+        "locator": "§1, printed p. 3, last paragraph before §2; p. 2 defines the row and column indexing and Witten index; §3, p. 4, defines the degenerate cycle C₂; Appendix §8, Table 1, p. 17.",
+        "path": "README.md",
+        "prior_credit": "Adamaszek explicitly attributes the row periodicity question to Jonsson. Reference [17] is Jonsson's 2009 article on odd circumferences. Adamaszek §1 separately records Jonsson's odd-circumference column formula and Theorem 1.3 gives a rational generating function with roots of unity in the denominator for each fixed even circumference. The final paragraph on p. 3 explicitly distinguishes the row question. The original Jonsson paper and subsequent literature remain to be checked against the exact proposition.",
+        "revision": "02cc001a07de445db6c1fd31a20da46a56f17796",
+        "sha256": "f1e86814e6ba3ed622e1f56bfb6d7f985c5165bdbcf8ae5286389afc4e5dae3c"
+      },
+      "state": "preparing",
+      "target_digest": "786fdc49c29c859ad0767804f89e985328120371af562be4160d50d562c6bba7"
+    }
+  }
 }
